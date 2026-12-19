@@ -937,7 +937,7 @@
                                     <span className="font-serif text-3xl tabular-nums shrink-0" style={{ color: accColor }}>{sectionGroup.number}</span>
                                     <div>
                                         <h3 className="font-serif text-2xl md:text-3xl font-normal text-[#081D34] tracking-tight">{sectionGroup.title}</h3>
-                                        {sectionGroup.description && <p className="text-slate-600 text-sm md:text-base leading-relaxed mt-1.5 max-w-3xl">{sectionGroup.description}</p>}
+                                        {sectionGroup.description && <p className="text-slate-600 text-sm md:text-base leading-relaxed mt-1.5">{sectionGroup.description}</p>}
                                     </div>
                                 </div>
                             )}
@@ -947,9 +947,9 @@
                                     <span className="text-[11px] font-bold tracking-[0.16em] uppercase" style={{ color: accColor }}>{chapter}</span>
                                 </div>
                             )}
-                            <div className="space-y-3 max-w-4xl">
+                            <div className="space-y-3">
                                 {title && <h2 className="font-serif text-3xl md:text-4xl lg:text-[42px] font-normal text-[#081D34] leading-[1.14] tracking-[-0.015em]" style={{ textWrap: 'balance' }}>{title}</h2>}
-                                {subtitle && <p className="text-base md:text-lg text-slate-600 font-normal leading-relaxed max-w-3xl">{subtitle}</p>}
+                                {subtitle && <p className="text-base md:text-lg text-slate-600 font-normal leading-relaxed">{subtitle}</p>}
                             </div>
                         </div>
                         <div className={`w-full ${isTrend ? '' : 'mc-slide-body'}`}>{children}</div>
@@ -1543,7 +1543,7 @@
             <ul className="divide-y divide-slate-100">
                 {block.items.map((t, i) => (
                     <li key={i} className="py-3 first:pt-0 last:pb-0 text-sm text-slate-700 leading-relaxed flex gap-3.5 items-start">
-                        <span className="text-xs font-bold tabular-nums shrink-0 mt-0.5" style={{ color: theme.accent }}>{String(i + 1).padStart(2, '0')}</span>
+                        {!block.hideNumbers && <span className="text-xs font-bold tabular-nums shrink-0 mt-0.5" style={{ color: theme.accent }}>{String(i + 1).padStart(2, '0')}</span>}
                         <span>{t}</span>
                     </li>
                 ))}
@@ -1711,7 +1711,7 @@
             return (
                 <div className="mt-12 border border-stone-200 border-t-[3px] rounded-[10px] px-7 py-7 md:px-10 md:py-8" style={{ background: theme.soft, borderTopColor: theme.accent }}>
                     <div className="text-[11px] font-bold uppercase tracking-[0.16em] mb-3" style={{ color: theme.accent }}>En síntesis</div>
-                    <p className="font-serif text-lg md:text-xl text-[#081D34] leading-relaxed max-w-4xl">{text}</p>
+                    <p className="font-serif text-lg md:text-xl text-[#081D34] leading-relaxed">{text}</p>
                 </div>
             );
         };
@@ -1747,8 +1747,8 @@
                         <div>
                             <TrendStage label="Situación" theme={theme} index={stage++} />
                             <div className="rounded-[10px] p-6 md:p-10 text-white border-t-[3px]" style={{ background: theme.hero, borderTopColor: theme.bright }}>
-                                <h4 className="font-serif font-normal text-xl md:text-2xl mb-3 text-white leading-snug max-w-4xl">{trend.situation.headline}</h4>
-                                <p className="text-sm md:text-base text-white/85 leading-relaxed max-w-3xl">{trend.situation.lead}</p>
+                                <h4 className="font-serif font-normal text-xl md:text-2xl mb-3 text-white leading-snug">{trend.situation.headline}</h4>
+                                <p className="text-sm md:text-base text-white/85 leading-relaxed">{trend.situation.lead}</p>
                                 <TrendKpis items={trend.situation.kpis} theme={theme} />
                             </div>
                             {trend.situation.scope && <TrendScope scope={trend.situation.scope} />}
@@ -1759,7 +1759,7 @@
                     {trend.parts && trend.parts.map((part, pi) => (
                         <div key={pi}>
                             <TrendStage label={part.stage} theme={theme} index={stage++} showNumber={!trend.hideStageNumbers} />
-                            {part.headline && <h4 className="font-serif font-normal text-xl md:text-2xl text-[#081D34] mb-6 leading-snug max-w-4xl">{part.headline}</h4>}
+                            {part.headline && <h4 className="font-serif font-normal text-xl md:text-2xl text-[#081D34] mb-6 leading-snug">{part.headline}</h4>}
                             {trend.layout === 'story' ? (
                                 <div>{part.blocks.map((b, bi) => <TrendStoryItem key={bi} block={b} theme={theme} idx={pi * 2 + bi} />)}</div>
                             ) : (
@@ -1773,7 +1773,7 @@
                     {trend.outlook && (
                         <div>
                             <TrendStage label={trend.outlook.stage || 'Prospectiva'} theme={theme} index={stage++} />
-                            <h4 className="font-serif font-normal text-xl md:text-2xl text-[#081D34] mb-6 leading-snug max-w-4xl">{trend.outlook.headline}</h4>
+                            <h4 className="font-serif font-normal text-xl md:text-2xl text-[#081D34] mb-6 leading-snug">{trend.outlook.headline}</h4>
                             <TrendOutlook outlook={trend.outlook} theme={theme} />
                             <TrendSource text={trend.outlook.source} />
                         </div>
@@ -2250,7 +2250,7 @@
                             'La discapacidad aparece reducida a la silla de ruedas.',
                             'El 30 % de 308 medios indígenas de 74 países reporta barreras importantes en el entorno digital.'
                         ] },
-                        { type: 'list', wide: true, title: 'Lo que falta medir', items: ['Comprensión real de la versión traducida, variedad de roles y qué fuentes llegan a la audiencia.'] }
+                        { type: 'list', wide: true, hideNumbers: true, title: 'Lo que falta medir', items: ['Comprensión real de la versión traducida, variedad de roles y qué fuentes llegan a la audiencia.'] }
                     ],
                     source: 'Fuente: Seamless Communication, Nature (2025) · Pew Research Center (22-jul-2025) · Basu et al., ICCV 2023 · Gillespie, Big Data & Society (2024) · Mack et al., CHI 2024 · UNESCO, The Digital Shift (2025).'
                 }]
@@ -2464,7 +2464,7 @@
                                 <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A8D1FF]">Sector 01</span>
                             </div>
                             <h1 className="font-serif font-normal text-4xl md:text-6xl leading-[1.06] tracking-[-0.02em] text-white mb-4">Telecomunicaciones</h1>
-                            <p className="text-lg md:text-xl text-white/75 max-w-3xl leading-relaxed">Redes Inteligentes, 5G y Nuevos Modelos de Negocio</p>
+                            <p className="text-lg md:text-xl text-white/75 leading-relaxed">Redes Inteligentes, 5G y Nuevos Modelos de Negocio</p>
                         </div>
                         <SectionMenu
                             newTheme="telecom"
@@ -3139,7 +3139,7 @@ telecomunicaciones" chapter="Telecomunicaciones" subtitle="Estas tendencias est�
                             <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9EE5DC]">Sector 02</span>
                         </div>
                         <h1 className="font-serif font-normal text-4xl md:text-6xl leading-[1.06] tracking-[-0.02em] text-white mb-4">Sector Postal</h1>
-                        <p className="text-lg md:text-xl text-white/75 max-w-3xl leading-relaxed">Transformación Digital y Nuevos Modelos de Negocio</p>
+                        <p className="text-lg md:text-xl text-white/75 leading-relaxed">Transformación Digital y Nuevos Modelos de Negocio</p>
                     </div>
                     <SectionMenu newTheme="postal" items={[
                         {id: 'postal-context', label: 'Transformación'}, {id: 'postal-automation', label: 'Automatización'},
@@ -3432,7 +3432,7 @@ telecomunicaciones" chapter="Telecomunicaciones" subtitle="Estas tendencias est�
                             <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F5B4C9]">Sector 03</span>
                         </div>
                         <h1 className="font-serif font-normal text-4xl md:text-6xl leading-[1.06] tracking-[-0.02em] text-white mb-4">Sector Audiovisual</h1>
-                        <p className="text-lg md:text-xl text-white/75 max-w-3xl leading-relaxed">IA generativa, producción virtual, 5G Broadcast y nuevos marcos regulatorios para el ecosistema de medios</p>
+                        <p className="text-lg md:text-xl text-white/75 leading-relaxed">IA generativa, producción virtual, 5G Broadcast y nuevos marcos regulatorios para el ecosistema de medios</p>
                     </div>
                     <SectionMenu newTheme="av" items={[
                         {id: 'av-context', label: 'Convergencia'}, {id: 'av-video', label: 'Video Móvil'},
@@ -4299,7 +4299,7 @@ telecomunicaciones" chapter="Telecomunicaciones" subtitle="Estas tendencias est�
   line-height: 1.08;
   letter-spacing: -0.02em;
   color: var(--ink);
-  max-width: 22ch;
+  max-width: none;
   margin: 0 0 22px;
   text-wrap: balance;
 }
@@ -4309,7 +4309,7 @@ telecomunicaciones" chapter="Telecomunicaciones" subtitle="Estas tendencias est�
   font-weight: 400;
 }
 .detail-zone .hero .lede {
-  max-width: 66ch;
+  max-width: none;
   font-size: 18px;
   line-height: 1.6;
   color: var(--ink-soft);
@@ -4419,13 +4419,13 @@ telecomunicaciones" chapter="Telecomunicaciones" subtitle="Estas tendencias est�
   line-height: 1.15;
   letter-spacing: -0.015em;
   color: var(--ink);
-  max-width: 28ch;
+  max-width: none;
   margin: 0;
   text-wrap: balance;
 }
 .detail-zone .section-head h2 em { font-style: italic; color: var(--accent); }
 .detail-zone .section-head .intro {
-  max-width: 66ch;
+  max-width: none;
   font-size: 16px;
   line-height: 1.65;
   color: var(--muted);
@@ -4436,7 +4436,7 @@ telecomunicaciones" chapter="Telecomunicaciones" subtitle="Estas tendencias est�
 
 /* Prose & 2-Column Editorial Layout */
 .detail-zone .prose {
-  max-width: 74ch;
+  max-width: none;
   font-size: 15.5px;
   line-height: 1.72;
   color: var(--ink-soft);
@@ -4475,7 +4475,7 @@ telecomunicaciones" chapter="Telecomunicaciones" subtitle="Estas tendencias est�
   margin: 44px 0 18px;
   padding-top: 20px;
   border-top: 1px solid var(--mc-line-soft);
-  max-width: 38ch;
+  max-width: none;
   scroll-margin-top: 112px;
 }
 .detail-zone .container > .sub-title:first-child { margin-top: 0; border-top: none; padding-top: 0; }
@@ -4545,7 +4545,7 @@ telecomunicaciones" chapter="Telecomunicaciones" subtitle="Estas tendencias est�
   border-radius: 8px;
   padding: 24px 28px;
   margin: 28px 0;
-  max-width: 78ch;
+  max-width: none;
 }
 .detail-zone .mc-watchlist-label {
   font-size: 11px;
@@ -4619,7 +4619,7 @@ telecomunicaciones" chapter="Telecomunicaciones" subtitle="Estas tendencias est�
   line-height: 1.48;
   font-style: italic;
   color: var(--ink);
-  max-width: 62ch;
+  max-width: none;
 }
 .detail-zone .pull .attr {
   display: block;
@@ -4895,7 +4895,7 @@ telecomunicaciones" chapter="Telecomunicaciones" subtitle="Estas tendencias est�
   border-radius: 8px;
   padding: 26px 30px;
   margin: 32px 0;
-  max-width: 78ch;
+  max-width: none;
 }
 .detail-zone .crc-callout { background: #FFFFFF; border-color: var(--mc-line-soft); border-top: 2px solid var(--ink); }
 .detail-zone .highlight .tag-hl,
@@ -4951,7 +4951,7 @@ telecomunicaciones" chapter="Telecomunicaciones" subtitle="Estas tendencias est�
   line-height: 1.6;
   color: var(--ink-soft);
   margin: 22px 0;
-  max-width: 74ch;
+  max-width: none;
 }
 .detail-zone .ctx-note strong { color: var(--ink); font-weight: 600; }
 .detail-zone .ctx-note--featured {
@@ -4962,7 +4962,7 @@ telecomunicaciones" chapter="Telecomunicaciones" subtitle="Estas tendencias est�
   color: var(--ink);
   padding: 20px 24px;
   margin: 26px 0;
-  max-width: 74ch;
+  max-width: none;
 }
 .detail-zone .ctx-note--featured::before {
   content: "CONCEPTO CLAVE";
@@ -5070,7 +5070,7 @@ telecomunicaciones" chapter="Telecomunicaciones" subtitle="Estas tendencias est�
   font-size: 18px; font-weight: 600;
   color: var(--ink); margin: 0 0 6px;
 }
-.detail-zone .tl-item p { font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); margin: 0; max-width: 66ch; }
+.detail-zone .tl-item p { font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); margin: 0; max-width: none; }
 .detail-zone .timeline a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(0,75,135,0.35); }
 
 /* ── II Semestre 2026 (.s2-detail) Components ── */
@@ -5183,7 +5183,7 @@ telecomunicaciones" chapter="Telecomunicaciones" subtitle="Estas tendencias est�
   border-radius: 8px;
   padding: 18px 22px;
   margin: 20px 0 24px;
-  max-width: 74ch;
+  max-width: none;
 }
 .s2-detail .s2-lectura p { margin: 0; font-size: 14.5px; line-height: 1.68; color: var(--mc-ink); }
 .s2-detail .s2-lectura strong:first-child { color: var(--mc-navy); }
@@ -5241,7 +5241,7 @@ telecomunicaciones" chapter="Telecomunicaciones" subtitle="Estas tendencias est�
 .s2-detail .s2-key:last-child:nth-child(odd),
 .s2-detail .s2-minis.c2 .s2-mini:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
-.s2-detail .s2-stats-intro { font-size: 15px; line-height: 1.68; color: var(--ink-soft); margin: 14px 0 12px; max-width: 72ch; }
+.s2-detail .s2-stats-intro { font-size: 15px; line-height: 1.68; color: var(--ink-soft); margin: 14px 0 12px; max-width: none; }
 .s2-detail .s2-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 12px 0 28px; }
 .s2-detail .s2-stats.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .s2-detail .s2-stats.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -5328,7 +5328,7 @@ telecomunicaciones" chapter="Telecomunicaciones" subtitle="Estas tendencias est�
   font-family: var(--mc-serif);
   font-size: 18px; line-height: 1.65;
   color: var(--mc-navy); margin: 0 0 14px;
-  max-width: 68ch;
+  max-width: none;
 }
 .s2-cierre-body p:last-child { margin-bottom: 0; }
 .s2-cierre-foll {
@@ -5817,7 +5817,7 @@ telecomunicaciones" chapter="Telecomunicaciones" subtitle="Estas tendencias est�
     </div>
 
     <h3 class="sub-title"><span class="dot"></span>Capacidades de red expuestas vía API</h3>
-    <p style="font-size:15px;line-height:1.65;color:var(--ink-soft);max-width:820px;margin:-8px 0 24px">Las siguientes son las <strong>funcionalidades más relevantes que pueden habilitarse</strong> mediante APIs en las redes de telecomunicaciones. Cada una corresponde a una capacidad propia de la red que, tradicionalmente, solo estaba disponible para los operadores. Gracias a la exposición de estas APIs, desarrolladores, empresas y plataformas digitales pueden acceder a estas capacidades de forma automática e integrarlas en sus aplicaciones y servicios.</p>
+    <p style="font-size:15px;line-height:1.65;color:var(--ink-soft);margin:-8px 0 24px">Las siguientes son las <strong>funcionalidades más relevantes que pueden habilitarse</strong> mediante APIs en las redes de telecomunicaciones. Cada una corresponde a una capacidad propia de la red que, tradicionalmente, solo estaba disponible para los operadores. Gracias a la exposición de estas APIs, desarrolladores, empresas y plataformas digitales pueden acceder a estas capacidades de forma automática e integrarlas en sus aplicaciones y servicios.</p>
     <div class="cards">
       <div class="card">
         <span class="tag">Identidad</span>
@@ -6577,7 +6577,7 @@ telecomunicaciones" chapter="Telecomunicaciones" subtitle="Estas tendencias est�
     
     <div class="chart-wrap">
       <div class="chart-title">Mercado Multi-Access Edge Computing (MEC): proyección 2025–2035</div>
-      <p style="font-size:15px;line-height:1.65;color:var(--ink-soft);margin:0 0 18px 0;max-width:760px">El mercado de Edge Computing orientado a telecomunicaciones (MEC) muestra una de las curvas de crecimiento más pronunciadas del sector digital. Impulsado por el despliegue de redes 5G SA y la demanda de aplicaciones de baja latencia —vehículos conectados, manufactura inteligente, realidad extendida—, el segmento pasará de USD 7.78 mil millones en 2025 a <strong>USD 325.23 mil millones en 2035</strong>, con una tasa de crecimiento anual compuesta cercana al 47%. Los operadores de telecomunicaciones son el principal segmento de adopción.</p>
+      <p style="font-size:15px;line-height:1.65;color:var(--ink-soft);margin:0 0 18px 0">El mercado de Edge Computing orientado a telecomunicaciones (MEC) muestra una de las curvas de crecimiento más pronunciadas del sector digital. Impulsado por el despliegue de redes 5G SA y la demanda de aplicaciones de baja latencia —vehículos conectados, manufactura inteligente, realidad extendida—, el segmento pasará de USD 7.78 mil millones en 2025 a <strong>USD 325.23 mil millones en 2035</strong>, con una tasa de crecimiento anual compuesta cercana al 47%. Los operadores de telecomunicaciones son el principal segmento de adopción.</p>
     </div>
 
     <div class="prose">
@@ -7859,7 +7859,7 @@ telecomunicaciones" chapter="Telecomunicaciones" subtitle="Estas tendencias est�
 
     <!-- ======= Actores ======= -->
     <h3 class="sub-title"><span class="dot"></span>Actores y herramientas del stack NetDevOps</h3>
-    <p class="prose" style="margin:0 0 16px 0;max-width:760px">La siguiente tabla resume los componentes que conforman el modelo NetDevOps, junto con ejemplos de herramientas o plataformas que los implementan en la práctica y su función dentro de este flujo de trabajo.</p>
+    <p class="prose" style="margin:0 0 16px 0">La siguiente tabla resume los componentes que conforman el modelo NetDevOps, junto con ejemplos de herramientas o plataformas que los implementan en la práctica y su función dentro de este flujo de trabajo.</p>
     <table class="data-table">
       <thead>
         <tr>
@@ -9881,7 +9881,7 @@ els.forEach(e => io.observe(e));
     <div class="prose"><p>Al buscar información sobre un acontecimiento, las audiencias pueden encontrar un resumen generado por IA acompañado de enlaces a las fuentes citadas. Esos enlaces permiten consultar la publicación original, recuperar el contexto y contrastar versiones. Desde la perspectiva del pluralismo, interesa observar qué medios reciben esa visibilidad, qué perspectivas se recogen en el resumen y con qué fidelidad se presenta lo que publicó cada fuente.</p><p>La misma pregunta cobra importancia cuando una plataforma decide qué video recomendar a continuación. El Consejo de Europa advierte que estas formas de intermediación pueden afectar el pluralismo al modificar la diversidad de voces editoriales, puntos de vista, formatos y fuentes a los que accede el público. La OCDE, por su parte, sitúa la pluralidad de fuentes y la transparencia sobre su procedencia entre las condiciones que permiten a las personas formarse un juicio propio<span class="cites"> <a class="cite" href="https://edoc.coe.int/en/artificial-intelligence/12525-guidance-note-on-the-implications-of-generative-artificial-intelligence-for-freedom-of-expression.html" rel="noopener" target="_blank">[Consejo de Europa, 2026]</a> <a class="cite" href="https://www.oecd.org/en/publications/2024/03/facts-not-fakes-tackling-disinformation-strengthening-information-integrity_ff96d19f.html" rel="noopener" target="_blank">[OCDE, Facts not Fakes, 2024]</a></span>.</p></div>
     <div class="deep-link"><button class="deep-btn" onclick="document.getElementById('modal-ia-diversidad-3').classList.add('open')">Seguir leyendo →</button></div>
     <div class="mc-compare-grid">
-      <div class="mc-compare-card is-opp"><span class="mc-compare-label">Oportunidades</span><div class="prose"><p><strong><em>Acceder a distintas perspectivas sobre un mismo acontecimiento.</em></strong> La búsqueda asistida y la traducción pueden acercar a las audiencias a coberturas producidas en otros territorios o lenguas. Ante una noticia sobre una inundación, por ejemplo, una consulta podría reunir el informe de las autoridades, el trabajo de un medio comunitario que conoce la zona y los testimonios recogidos por un canal regional. Cada fuente aporta algo distinto: el alcance de la emergencia, las condiciones de una vereda o las necesidades que identifican sus habitantes. La oportunidad para el pluralismo se concreta cuando la respuesta conserva esas diferencias, identifica de dónde proviene cada afirmación y permite volver a la cobertura original<sup>24,25</sup>.</p><p><strong><em>Facilitar el descubrimiento de medios y producciones con menor circulación.</em></strong> Una recomendación puede poner al alcance de una persona un medio independiente que cubre su municipio o una producción regional cuyo título desconoce. Quien termina de ver un documental sobre el Pacífico colombiano podría encontrar otra obra realizada por creadores del territorio, una entrevista de archivo o un reportaje que aborda el mismo asunto desde otra comunidad. La afinidad temática puede así ampliar el recorrido del espectador. Para valorar esa oportunidad interesa seguir la trayectoria de las obras: si ingresan al catálogo, si aparecen en espacios visibles y si las audiencias efectivamente llegan a reproducirlas.</p></div></div>
+      <div class="mc-compare-card is-opp"><span class="mc-compare-label">Oportunidades</span><div class="prose"><p><strong><em>Acceder a distintas perspectivas sobre un mismo acontecimiento.</em></strong> La búsqueda asistida y la traducción pueden acercar a las audiencias a coberturas producidas en otros territorios o lenguas. Ante una noticia sobre una inundación, por ejemplo, una consulta podría reunir el informe de las autoridades, el trabajo de un medio comunitario que conoce la zona y los testimonios recogidos por un canal regional. Cada fuente aporta algo distinto: el alcance de la emergencia, las condiciones de una vereda o las necesidades que identifican sus habitantes. La oportunidad para el pluralismo se concreta cuando la respuesta conserva esas diferencias, identifica de dónde proviene cada afirmación y permite volver a la cobertura original<span class="cites"> <a class="cite" href="https://www.ebu.ch/files/live/sites/ebu/files/Publications/Intelligence/open/EBU-Intelligence-BBC_News_Integrity_in_AI_Assistants_Report_2025.pdf" rel="noopener" target="_blank">[EBU y BBC]</a> <a class="cite" href="https://netlab.eco.ufrj.br/en/post/recommending-instead-of-taking-down-youtube-hyperpartisan-content-promotion-amid-the-br-elections" rel="noopener" target="_blank">[NetLab UFRJ]</a></span>.</p><p><strong><em>Facilitar el descubrimiento de medios y producciones con menor circulación.</em></strong> Una recomendación puede poner al alcance de una persona un medio independiente que cubre su municipio o una producción regional cuyo título desconoce. Quien termina de ver un documental sobre el Pacífico colombiano podría encontrar otra obra realizada por creadores del territorio, una entrevista de archivo o un reportaje que aborda el mismo asunto desde otra comunidad. La afinidad temática puede así ampliar el recorrido del espectador. Para valorar esa oportunidad interesa seguir la trayectoria de las obras: si ingresan al catálogo, si aparecen en espacios visibles y si las audiencias efectivamente llegan a reproducirlas.</p></div></div>
       <div class="mc-compare-card is-risk"><span class="mc-compare-label">Riesgos</span><div class="prose"><p><strong><em>Omisión de voces y pérdida del contexto en la información política.</em></strong> Al reunir varias publicaciones en un solo relato, un asistente puede atribuir una declaración al actor equivocado, dar más espacio a una de las versiones o presentar como acuerdo una cuestión que sigue en discusión. Los estudios comparativos también han encontrado diferencias entre asistentes y lenguas en la manera de contestar consultas políticas, incluidas las situaciones en que el sistema evita responder. A ello se suma la dificultad de reconocer una voz o una imagen manipuladas. Un metaanálisis de 56 trabajos encontró que, en varias modalidades examinadas, la capacidad de las personas para distinguir materiales auténticos de contenidos sintéticos fue cercana al azar. El hallazgo se refiere a la detección en condiciones experimentales. Para una audiencia que recibe un fragmento de discurso fuera de contexto, subraya el valor de poder identificar la fuente, recuperar la intervención completa y contrastarla con otros registros<span class="cites"> <a class="cite" href="https://aclanthology.org/2025.findings-acl.883/" rel="noopener" target="_blank">[Helwe, 2025]</a> <a class="cite" href="https://www.sciencedirect.com/science/article/pii/S0736585324001151" rel="noopener" target="_blank">[Urman y Makhortykh, 2025]</a> <a class="cite" href="https://www.sciencedirect.com/science/article/pii/S2451958824001714" rel="noopener" target="_blank">[Diel et al., 2024]</a></span>.</p><p><strong><em>Concentración de la atención y menor visibilidad de voces regionales o minoritarias.</em></strong> Una plataforma puede ofrecer cientos de fuentes y, al mismo tiempo, mostrar reiteradamente unas pocas en los primeros resultados. También puede interpretar elecciones previas como señal para recomendar contenidos cada vez más parecidos. Para un medio local, la consecuencia puede ser que su cobertura esté disponible, pero resulte difícil de encontrar incluso para quienes buscan información sobre su territorio. La repetición de fuentes es un riesgo que puede examinarse comparando recomendaciones a lo largo del tiempo. Para determinar si además se redujo la diversidad de lo que una persona vio o escuchó hacen falta datos de exposición y de consumo. De ahí la pregunta central para el monitoreo: cuando una audiencia busca información o termina de ver una obra, ¿qué posibilidades tiene de encontrarse con una voz distinta de las que ya conoce?</p></div></div>
     </div>
   </div>
